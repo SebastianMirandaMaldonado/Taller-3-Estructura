@@ -1,0 +1,224 @@
+#pragma once
+#include <iostream>
+#include <vector>
+#include <string>
+#include <chrono>
+#include <iomanip>
+#include "Lector.hpp"
+#include "Grafo.hpp"
+
+using namespace std;
+
+void imprimirCamino(const string& algoritmo, const vector<int>& camino, const Lector& lector) {
+    if (camino.empty()) {
+        cout << algoritmo << ": sin camino\n";
+        return;
+    }
+    int clics = static_cast<int>(camino.size()) - 1;
+    cout << algoritmo << " (" << clics << " clics): ";
+    for (size_t i = 0; i < camino.size(); ++i) {
+        string nombre = lector.obtenerNombre(camino[i]);
+        if (!nombre.empty() && nombre.back() == '\r') {
+            nombre.pop_back();
+        }
+        cout << nombre;
+        if (i + 1 < camino.size()) cout << " -> ";
+    }
+    cout << "\n";
+}
+
+void ejecutarPrueba(const Grafo& grafo, const Lector& lector) {
+    vector<pair<string, string>> pares = {
+        {"Isaac_Newton", "The_Simpsons"},
+        {"Easter_Island", "Star_Wars"},
+        {"Linux", "Toy_Story"},
+        {"Toy_Story", "Linux"},
+        {"Google", "Vampire"},
+        {"Vampire", "Google"},
+        {"Scheme_programming_language", "Black_panther"},
+        {"Guitar", "AC_DC"},
+        {"Color_Graphics_Adapter", "Computer"},
+        {"Chile", "Chile"},
+        {"Pokemon_Trading_Card_Game", "Mammoth"}
+    };
+
+    struct ResultadoPar {
+        string origen;
+        string destino;
+        string clicsBFS;
+        string clicsDFS;
+        double tiempoBFS;
+        double tiempoDFS;
+        vector<int> caminoBFS;
+    };
+
+    vector<ResultadoPar> resultados;
+
+    for (size_t i = 0; i < pares.size(); ++i) {
+        int idOrigen = lector.obtenerId(pares[i].first);
+        int idDestino = lector.obtenerId(pares[i].second);
+
+        if (idOrigen == -1 || idDestino == -1) {
+            cout << "Par " << (i + 1) << ": Articulo no encontrado ("
+                << pares[i].first << " o " << pares[i].second << ")\n";
+            continue;
+        }
+
+        vector<int> camBFS, camDFS;
+        double sumaBFS = 0.0, sumaDFS = 0.0;
+
+        for (int rep = 0; rep < 10; ++rep) {
+            auto t1 = chrono::steady_clock::now();
+            camBFS = grafo.bfs(idOrigen, idDestino);
+            auto t2 = chrono::steady_clock::now();
+            sumaBFS += chrono::duration<double, milli>(t2 - t1).count();
+
+            auto t3 = chrono::steady_clock::now();
+            camDFS = grafo.dfs(idOrigen, idDestino);
+            auto t4 = chrono::steady_clock::now();
+            sumaDFS += chrono::duration<double, milli>(t4 - t3).count();
+        }
+
+        ResultadoPar res;
+        res.origen = pares[i].first;
+        res.destino = pares[i].second;
+        res.clicsBFS = camBFS.empty() ? "sin camino" : to_string(camBFS.size() - 1);
+        res.clicsDFS = camDFS.empty() ? "sin camino" : to_string(camDFS.size() - 1);
+        res.tiempoBFS = sumaBFS / 10.0;
+        res.tiempoDFS = sumaDFS / 10.0;
+        res.caminoBFS = camBFS;
+        resultados.push_back(res);
+    }
+
+    cout << "\n LARGO DEL CAMINO (CLICS) \n";
+    cout << left << setw(4) << "#"
+        << setw(30) << "Origen"
+        << setw(18) << "Destino"
+        << setw(14) << "BFS"
+        << setw(14) << "DFS" << "\n";
+    cout << string(80, '-') << "\n";
+
+    for (size_t i = 0; i < resultados.size(); ++i) {
+        cout << left << setw(4) << (i + 1)
+            << setw(30) << resultados[i].origen
+            << setw(18) << resultados[i].destino
+            << setw(14) << resultados[i].clicsBFS
+            << setw(14) << resultados[i].clicsDFS << "\n";
+    }
+
+    cout << "\n TIEMPO PROMEDIO DE BUSQUEDA (ms)\n";
+    cout << left << setw(4) << "#"
+        << setw(30) << "Origen"
+        << setw(18) << "Destino"
+        << setw(14) << "BFS (ms)"
+        << setw(14) << "DFS (ms)" << "\n";
+    cout << string(80, '-') << "\n";
+    cout << fixed << setprecision(5);
+
+    for (size_t i = 0; i < resultados.size(); ++i) {
+        cout << left << setw(4) << (i + 1)
+            << setw(30) << resultados[i].origen
+            << setw(18) << resultados[i].destino
+            << setw(14) << resultados[i].tiempoBFS
+            << setw(14) << resultados[i].tiempoDFS << "\n";
+    }
+
+    cout << defaultfloat;
+
+    cout << "\n CAMINOS ENCONTRADOS POR BFS \n";
+    for (size_t i = 0; i < resultados.size(); ++i) {
+        cout << "Par " << setw(2) << (i + 1) << " - ";
+        imprimirCamino("BFS", resultados[i].caminoBFS, lector);
+    }
+    cout << "" << endl;
+}
+
+int main() {
+    Lector lector;
+    if (!lector.cargarArticulos("articulos.txt")) {
+        return 1;
+    }
+    while (true) {
+        int n = lector.cantidadArticulos();
+        cout << "Articulos cargados del txt: " << n << endl;
+        cout << "Seleccione representacion del grafo:\n"
+            << "  0. Ninguna (solo para medir memoria base)\n"
+            << "  1. Matriz de adyacencia\n"
+            << "  2. Lista de adyacencia\n"
+            << "  3. Lista de arcos\n"
+            << "Opcion: ";
+
+        int opcionGrafo;
+        cin >> opcionGrafo;
+
+        Grafo* grafo = nullptr;
+        if (opcionGrafo == 1) {
+            grafo = new GrafoMatriz(n);
+        }
+        else if (opcionGrafo == 2) {
+            grafo = new GrafoListaAdy(n);
+        }
+        else if (opcionGrafo == 3) {
+            grafo = new GrafoListaArcos(n);
+        }
+        if (grafo != nullptr) {
+            if (!lector.cargarEnlaces("enlaces.txt", *grafo)) {
+                delete grafo;
+                return 1;
+            }
+            cout << "Enlaces cargados correctamente.\n";
+        }
+
+        cout << "\n[Programa en espera]\n";
+        if (grafo == nullptr) {
+            cout << "Presiona ENTER para salir...";
+            cin.ignore();
+            cin.get();
+            return 0;
+        }
+
+        int modo;
+        cout << "Seleccione modo:\n"
+            << "  1. Consulta manual de caminos\n"
+            << "  2. Ejecutar prueba de los 11 pares\n"
+            << "Opcion: ";
+        cin >> modo;
+
+        if (modo == 2) {
+            ejecutarPrueba(*grafo, lector);
+            cout << "\n";
+        }
+        else if (modo == 1) {
+            string origenStr, destinoStr;
+            while (true) {
+                cout << "\nOrigen (o 'salir'): ";
+                cin >> origenStr;
+                if (origenStr == "salir") break;
+
+                cout << "Destino: ";
+                cin >> destinoStr;
+
+                int idOrigen = lector.obtenerId(origenStr);
+                int idDestino = lector.obtenerId(destinoStr);
+
+                if (idOrigen == -1 || idDestino == -1) {
+                    cout << "Uno o ambos articulos no existen en articulos.txt.\n";
+                    continue;
+                }
+
+                vector<int> caminoBFS = grafo->bfs(idOrigen, idDestino);
+                vector<int> caminoDFS = grafo->dfs(idOrigen, idDestino);
+
+                imprimirCamino("BFS", caminoBFS, lector);
+                imprimirCamino("DFS", caminoDFS, lector);
+            }
+        }
+
+        else {
+            cout << "Opcion Invalida, seleccione de nuevo\n";
+        }
+        delete grafo;
+        cout << "" << endl;
+    }
+    return 0;
+}
