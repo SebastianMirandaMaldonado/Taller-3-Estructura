@@ -13,9 +13,8 @@ private:
     static void limpiarRetornoCarro(std::string& s);
 
 public:
-    bool cargarArticulos(const std::string& rutaArchivo);
-    bool cargarEnlaces(const std::string& rutaArchivo, Grafo& grafo) const;
-
+    bool cargarArticulos(const std::string& file);
+    bool cargarEnlaces(const std::string& file, Grafo& grafo) const;
     int cantidadArticulos() const;
     int obtenerId(const std::string& nombre) const;
     std::string obtenerNombre(int id) const;

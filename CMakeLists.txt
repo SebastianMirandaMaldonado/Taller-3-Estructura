@@ -1,7 +1,9 @@
 cmake_minimum_required(VERSION 4.0)
+
 project(taller_3)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include_directories(include)
 include_directories(include/model)
@@ -13,4 +15,10 @@ add_executable(taller_3
         include/struct/Grafo.hpp
         include/utils/Lector.hpp
         src/utils/Lector.cpp
-        main.cpp)
+        main.cpp
+)
+
+# Ruta de la carpeta data
+target_compile_definitions(taller_3 PRIVATE
+        DATA_DIR="${CMAKE_SOURCE_DIR}/data"
+)

@@ -1,6 +1,7 @@
 #include "Lector.hpp"
 #include <fstream>
 #include <iostream>
+#include <filesystem>
 
 using namespace std;
 
@@ -10,10 +11,11 @@ void Lector::limpiarRetornoCarro(string& s) {
     }
 }
 
-bool Lector::cargarArticulos(const string& rutaArchivo) {
-    ifstream archivo(rutaArchivo);
+bool Lector::cargarArticulos(const string& file) {
+    filesystem::path data_dir = DATA_DIR;
+    ifstream archivo(data_dir / file);//Accede al archivo de la carpeta data
     if (!archivo.is_open()) {
-        cerr << "Error: No se pudo abrir " << rutaArchivo << endl;
+        cerr << "Error: No se pudo abrir " << file << endl;
         return false;
     }
 
@@ -35,10 +37,11 @@ bool Lector::cargarArticulos(const string& rutaArchivo) {
     return true;
 }
 
-bool Lector::cargarEnlaces(const string& rutaArchivo, Grafo& grafo) const {
-    ifstream archivo(rutaArchivo);
+bool Lector::cargarEnlaces(const string& file, Grafo& grafo) const {
+    filesystem::path data_dir = DATA_DIR;
+    ifstream archivo(data_dir / file);//Accede al archivo de la carpeta data
     if (!archivo.is_open()) {
-        cerr << "Error: No se pudo abrir " << rutaArchivo << endl;
+        cerr << "Error: No se pudo abrir " << file << endl;
         return false;
     }
 
