@@ -4,7 +4,7 @@
 #include <string>
 #include <chrono>
 #include <iomanip>
-#include "Lector.hpp"
+#include "Lector.h"
 #include "Grafo.hpp"
 
 using namespace std;
