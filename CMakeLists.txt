@@ -12,10 +12,11 @@ include_directories(include/utils)
 
 add_executable(taller_3
         include/model/Articulo.hpp
-        include/struct/Grafo.hpp
         src/utils/Lector.cpp
         main.cpp
         include/utils/Lector.h
+        include/struct/Grafo.h
+        include/struct/Grafo.cpp
 )
 
 # Ruta de la carpeta data

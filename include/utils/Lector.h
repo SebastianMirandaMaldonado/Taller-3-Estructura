@@ -8,7 +8,7 @@
 #endif //TALLER_3_LECTOR_H
 #pragma once
 #include "Articulo.hpp"
-#include "Grafo.hpp"
+#include "Grafo.h"
 #include <vector>
 #include <string>
 #include <unordered_map>

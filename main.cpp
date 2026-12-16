@@ -1,11 +1,10 @@
-#pragma once
 #include <iostream>
 #include <vector>
 #include <string>
 #include <chrono>
 #include <iomanip>
 #include "Lector.h"
-#include "Grafo.hpp"
+#include "Grafo.h"
 
 using namespace std;
 
