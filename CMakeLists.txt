@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.0)
+cmake_minimum_required(VERSION 3.16)
 
 project(taller_3)
 
@@ -19,3 +19,7 @@ add_executable(taller_3
 target_compile_definitions(taller_3 PRIVATE
         DATA_DIR="${CMAKE_SOURCE_DIR}/data"
 )
+
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(taller_3 PRIVATE -O2)
+endif()

@@ -9,6 +9,13 @@
 using namespace std;
 
 /**
+ * Definicion del nombre de los archivos de articulos y enlaces
+ */
+const string archivoArticulos = "articulos.txt";
+const string archivoEnlaces = "enlaces.txt";
+
+
+/**
  * @brief Imprime en consola un camino encontrado entre articulos junto con la cantidad de clics
  * @param algoritmo Nombre del algoritmo utilizado (BFS o DFS)
  * @param camino Secuencia de IDs de articulos que forman el camino
@@ -146,7 +153,7 @@ void ejecutarPrueba(const Grafo& grafo, const Lector& lector) {
 
 int main() {
     Lector lector;
-    if (!lector.cargarArticulos("articulos.txt")) {
+    if (!lector.cargarArticulos(archivoArticulos)) {
         return 1;
     }
     while (true) {
@@ -173,7 +180,7 @@ int main() {
             grafo = new GrafoListaArcos(n);
         }
         if (grafo != nullptr) {
-            if (!lector.cargarEnlaces("enlaces.txt", *grafo)) {
+            if (!lector.cargarEnlaces(archivoEnlaces, *grafo)) {
                 delete grafo;
                 return 1;
             }
@@ -213,7 +220,7 @@ int main() {
                 int idDestino = lector.obtenerId(destinoStr);
 
                 if (idOrigen == -1 || idDestino == -1) {
-                    cout << "Uno o ambos articulos no existen en articulos.txt.\n";
+                    cout << "Uno o ambos articulos no existen en "<<archivoArticulos<<".\n";
                     continue;
                 }
 
