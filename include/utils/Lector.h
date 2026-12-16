@@ -2,13 +2,9 @@
 // Created by acast on 15-12-2026.
 //
 
-#ifndef TALLER_3_LECTOR_H
-#define TALLER_3_LECTOR_H
-
-#endif //TALLER_3_LECTOR_H
 #pragma once
-#include "Articulo.hpp"
-#include "Grafo.h"
+#include "../model/Articulo.h"
+#include "../struct/Grafo.h"
 #include <vector>
 #include <string>
 #include <unordered_map>

@@ -1,10 +1,9 @@
-#include "Lector.h"
+#include "../../include/utils/Lector.h"
 #include <fstream>
 #include <iostream>
 #include <filesystem>
 
 using namespace std;
-
 
 void Lector::limpiarRetornoCarro(string& s) {
     if (!s.empty() && s.back() == '\r') {

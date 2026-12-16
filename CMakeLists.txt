@@ -5,18 +5,14 @@ project(taller_3)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include_directories(include)
-include_directories(include/model)
-include_directories(include/struct)
-include_directories(include/utils)
-
 add_executable(taller_3
-        include/model/Articulo.hpp
-        src/utils/Lector.cpp
         main.cpp
-        include/utils/Lector.h
+        src/struct/Grafo.cpp
+        src/model/Articulo.cpp
+        src/utils/Lector.cpp
+        include/model/Articulo.h
         include/struct/Grafo.h
-        include/struct/Grafo.cpp
+        include/utils/Lector.h
 )
 
 # Ruta de la carpeta data

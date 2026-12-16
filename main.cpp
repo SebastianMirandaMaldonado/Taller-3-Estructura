@@ -3,8 +3,8 @@
 #include <string>
 #include <chrono>
 #include <iomanip>
-#include "Lector.h"
-#include "Grafo.h"
+#include "include/utils/Lector.h"
+#include "include/struct/Grafo.h"
 
 using namespace std;
 

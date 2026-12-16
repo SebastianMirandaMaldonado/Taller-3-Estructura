@@ -2,10 +2,6 @@
 // Created by acast on 15-12-2026.
 //
 
-#ifndef TALLER_3_GRAFO_H
-#define TALLER_3_GRAFO_H
-
-#endif //TALLER_3_GRAFO_H
 #pragma once
 #include <vector>
 #include <utility>
@@ -33,7 +29,7 @@ public:
      * @brief Inicializa el grafo con una cantidad fija de vertices
      * @param n Numero de vertices
      */
-    explicit Grafo(int n);
+    Grafo(int n);
 
     /**
      * @brief Destructor virtual por defecto
@@ -118,7 +114,7 @@ public:
      * @brief Construye una lista de adyacencia vacia para n vertices
      * @param n Numero de vertices
      */
-    explicit GrafoListaAdy(int n);
+    GrafoListaAdy(int n);
 
     /**
      * @brief Agrega el vertice v a la lista de adyacencia
@@ -156,7 +152,7 @@ public:
      * @brief Construye una lista de arcos vacia para n vertices
      * @param n Numero de vertices
      */
-    explicit GrafoListaArcos(int n);
+    GrafoListaArcos(int n);
 
     /**
      * @brief Agrega el par (u, v) a la lista de arcos

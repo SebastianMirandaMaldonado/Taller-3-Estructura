@@ -1,7 +1,7 @@
 //
 // Created by acast on 15-12-2026.
 //
-#include "Grafo.h"
+#include "../../include/struct/Grafo.h"
 #include <queue>
 #include <stack>
 #include <algorithm>
