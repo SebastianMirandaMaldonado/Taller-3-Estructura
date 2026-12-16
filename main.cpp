@@ -9,6 +9,13 @@
 
 using namespace std;
 
+/**
+ * @brief Imprime en consola un camino encontrado entre articulos junto con la cantidad de clics
+ * @param algoritmo Nombre del algoritmo utilizado (BFS o DFS)
+ * @param camino Secuencia de IDs de articulos que forman el camino
+ * @param lector Instancia de Lector usada para resolver IDs a nombres de articulos
+ */
+
 void imprimirCamino(const string& algoritmo, const vector<int>& camino, const Lector& lector) {
     if (camino.empty()) {
         cout << algoritmo << ": sin camino\n";
@@ -26,6 +33,11 @@ void imprimirCamino(const string& algoritmo, const vector<int>& camino, const Le
     }
     cout << "\n";
 }
+/**
+ * @brief Ejecuta un benchmark con 11 pares predefinidos midiendo longitud de camino y tiempo de BFS y DFS
+ * @param grafo Grafo sobre el cual se realizan las busquedas
+ * @param lector Instancia de Lector para obtener los IDs y nombres de los articulos
+ */
 
 void ejecutarPrueba(const Grafo& grafo, const Lector& lector) {
     vector<pair<string, string>> pares = {
