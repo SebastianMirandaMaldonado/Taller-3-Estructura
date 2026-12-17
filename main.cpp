@@ -168,6 +168,7 @@ int main() {
              << "  1. Matriz de adyacencia\n"
              << "  2. Lista de adyacencia\n"
              << "  3. Lista de arcos\n"
+             << "  4. Salir\n"
              << "Opcion: ";
 
         string opcionGrafo;
@@ -190,6 +191,10 @@ int main() {
             cout << "Mida la memoria del proceso y presione ENTER para terminar...";
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cin.get();
+            return 0;
+        }
+        else if (opcionGrafo == "4") {
+            cout<<"Finalizando programa..\n";
             return 0;
         }
         else {
