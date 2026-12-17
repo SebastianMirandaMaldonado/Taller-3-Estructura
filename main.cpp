@@ -58,6 +58,7 @@ void ejecutarPrueba(const Grafo& grafo, const Lector& lector) {
         {"Guitar", "AC_DC"},
         {"Color_Graphics_Adapter", "Computer"},
         {"Chile", "Chile"},
+        //Escojido como Equipo el Grafo 11 a Elejir
         {"Pokemon_Trading_Card_Game", "Mammoth"}
     };
 
