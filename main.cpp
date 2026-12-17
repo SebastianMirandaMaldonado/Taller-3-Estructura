@@ -3,6 +3,7 @@
 #include <string>
 #include <chrono>
 #include <iomanip>
+#include <limits>
 #include "include/utils/Lector.h"
 #include "include/struct/Grafo.h"
 
@@ -151,92 +152,117 @@ void ejecutarPrueba(const Grafo& grafo, const Lector& lector) {
     cout << "" << endl;
 }
 
+
 int main() {
     Lector lector;
     if (!lector.cargarArticulos(archivoArticulos)) {
         return 1;
     }
     while (true) {
-        int n = lector.cantidadArticulos();
+        const int n = lector.cantidadArticulos();
+
         cout << "Articulos cargados del txt: " << n << endl;
         cout << "Seleccione representacion del grafo:\n"
-            << "  0. Ninguna (solo para medir memoria base)\n"
-            << "  1. Matriz de adyacencia\n"
-            << "  2. Lista de adyacencia\n"
-            << "  3. Lista de arcos\n"
-            << "Opcion: ";
+             << "  0. Ninguna (solo para medir memoria base)\n"
+             << "  1. Matriz de adyacencia\n"
+             << "  2. Lista de adyacencia\n"
+             << "  3. Lista de arcos\n"
+             << "Opcion: ";
 
-        int opcionGrafo;
+        string opcionGrafo;
         cin >> opcionGrafo;
 
         Grafo* grafo = nullptr;
-        if (opcionGrafo == 1) {
+
+        if (opcionGrafo == "1") {
             grafo = new GrafoMatriz(n);
         }
-        else if (opcionGrafo == 2) {
+        else if (opcionGrafo == "2") {
             grafo = new GrafoListaAdy(n);
         }
-        else if (opcionGrafo == 3) {
+        else if (opcionGrafo == "3") {
             grafo = new GrafoListaArcos(n);
         }
-        if (grafo != nullptr) {
-            if (!lector.cargarEnlaces(archivoEnlaces, *grafo)) {
-                delete grafo;
-                return 1;
-            }
-            cout << "Enlaces cargados correctamente.\n";
-        }
-
-        cout << "\n[Programa en espera]\n";
-        if (grafo == nullptr) {
-            cout << "Presiona ENTER para salir...";
-            cin.ignore();
+        else if (opcionGrafo == "0") {
+            cout << "\n[Medicion de memoria base]\n";
+            cout << "Programa sin construir ninguna representacion del grafo.\n";
+            cout << "Mida la memoria del proceso y presione ENTER para terminar...";
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cin.get();
             return 0;
         }
+        else {
+            cout << "Error: Opcion no valida\n";
+            continue;
+        }
 
-        int modo;
+        if (!lector.cargarEnlaces(archivoEnlaces, *grafo)) {
+            delete grafo;
+            return 1;
+        }
+        cout << "Enlaces cargados correctamente.\n";
+
+        cout << "\n[Programa en espera]\n";
+
+        string modo;
+
         cout << "Seleccione modo:\n"
-            << "  1. Consulta manual de caminos\n"
-            << "  2. Ejecutar prueba de los 11 pares\n"
-            << "Opcion: ";
+             << "  1. Consulta manual de caminos\n"
+             << "  2. Ejecutar prueba de los 11 pares\n"
+             << "  3. Medir memoria\n"
+             << "Opcion: ";
+
         cin >> modo;
 
-        if (modo == 2) {
+        if (modo == "2") {
             ejecutarPrueba(*grafo, lector);
             cout << "\n";
         }
-        else if (modo == 1) {
+        else if (modo == "1") {
             string origenStr, destinoStr;
+
             while (true) {
-                cout << "\nOrigen (o 'salir'): ";
+                cout << "\nOrigen (escriba 'salir' para volver): ";
                 cin >> origenStr;
-                if (origenStr == "salir") break;
+
+                if (origenStr == "salir") {
+                    break;
+                }
 
                 cout << "Destino: ";
                 cin >> destinoStr;
 
-                int idOrigen = lector.obtenerId(origenStr);
-                int idDestino = lector.obtenerId(destinoStr);
+                const int idOrigen = lector.obtenerId(origenStr);
+                const int idDestino = lector.obtenerId(destinoStr);
 
                 if (idOrigen == -1 || idDestino == -1) {
-                    cout << "Uno o ambos articulos no existen en "<<archivoArticulos<<".\n";
+                    cout << "Uno o ambos articulos no existen en "
+                         << archivoArticulos << ".\n";
                     continue;
                 }
 
-                vector<int> caminoBFS = grafo->bfs(idOrigen, idDestino);
-                vector<int> caminoDFS = grafo->dfs(idOrigen, idDestino);
+                const vector<int> caminoBFS =
+                    grafo->bfs(idOrigen, idDestino);
+
+                const vector<int> caminoDFS =
+                    grafo->dfs(idOrigen, idDestino);
 
                 imprimirCamino("BFS", caminoBFS, lector);
                 imprimirCamino("DFS", caminoDFS, lector);
             }
         }
-
+        else if (modo == "3") {
+            cout << "\n[Medicion de memoria]\n";
+            cout << "Grafo construido y enlaces cargados.\n";
+            cout << "Presiona ENTER para continuar...";
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cin.get();
+        }
         else {
-            cout << "Opcion Invalida, seleccione de nuevo\n";
+            cout << "Error: Opcion no valida\n";
         }
         delete grafo;
-        cout << "" << endl;
+        cout << endl;
     }
     return 0;
 }

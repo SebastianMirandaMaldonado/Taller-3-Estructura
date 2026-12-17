@@ -37,7 +37,7 @@ public:
     virtual ~Grafo() = default;
 
     /**
-     * @brief Agrega un arco dirigido desde el vertice u hacia el vertice
+     * @brief Agrega un arco dirigido desde el vertice u hacia el vertice v
      * @param u Vertice de origen
      * @param v Vertice de destino
      */
@@ -66,9 +66,9 @@ public:
 class GrafoMatriz : public Grafo {
 private:
     /**
-     * @brief Matriz cuadrada de tamano numVertices x numVertices (1 si existe arco, 0 si no) */
-
-    std::vector<std::vector<uint8_t>> matriz;
+     * @brief Matriz cuadrada de tamaño numVertices x numVertices (1 si existe arco, 0 si no)
+     */
+    std::vector<std::vector<std::uint8_t>> matriz;
 
 public:
     /**
@@ -124,7 +124,7 @@ public:
     void agregarArco(int u, int v) override;
 
     /**
-     * @brief Ejecuta BFS recorriendo la lista de arcos
+     * @brief Ejecuta BFS recorriendo la lista de adyacencia
      * @param origen Vertice de inicio
      * @param destino Vertice de llegada
      * @return Camino encontrado o vector vacio si no existe
@@ -132,7 +132,7 @@ public:
     std::vector<int> bfs(int origen, int destino) const override;
 
     /**
-     * @brief Ejecuta DFS recorriendo la lista de arcos
+     * @brief Ejecuta DFS recorriendo la lista de adyacencia
      * @param origen Vertice de inicio
      * @param destino Vertice de llegada
      * @return Camino encontrado o vector vacio si no existe
@@ -140,11 +140,15 @@ public:
     std::vector<int> dfs(int origen, int destino) const override;
 };
 
+/**
+ * @brief Representacion de grafo mediante lista de arcos
+ */
 class GrafoListaArcos : public Grafo {
 private:
-    /**
-     * @brief Coleccion de pares que representan los arcos del grafo
-     * */
+    /** @brief Listado explicito de identificadores de vertices (0 a n-1) */
+    std::vector<int> vertices;
+
+    /** @brief Listado de arcos dirigidos, cada uno representado como (origen, destino) */
     std::vector<std::pair<int, int>> arcos;
 
 public:
@@ -177,4 +181,3 @@ public:
      */
     std::vector<int> dfs(int origen, int destino) const override;
 };
-
